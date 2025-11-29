@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UML University &amp; Banking">
+    <mxGraphModel dx="1204" dy="786" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="universityClass" value="Университет&#10;название: string&#10;адрес: string&#10;списокФакультетов: list&#10;добавитьФакультет()&#10;удалитьФакультет()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="facultyClass" value="Факультет&#10;название: string&#10;списокКафедр: list&#10;добавитьКафедру()&#10;удалитьКафедру()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="160" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="departmentClass" value="Кафедра&#10;название: string&#10;списокПреподавателей: list&#10;списокКурсов: list&#10;добавитьПреподавателя()&#10;удалитьПреподавателя()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="160" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userClass" value="Пользователь&#10;имя: string&#10;email: string&#10;пароль: string&#10;войти()&#10;обновитьДанные()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="150" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="studentClass" value="Студент&#10;номерЗачетки: string&#10;списокКурсов: list&#10;зарегистрироватьсяНаКурс()&#10;просмотретьОценки()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="270" width="160" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="teacherClass" value="Преподаватель&#10;списокКурсов: list&#10;должность: string&#10;провестиЗанятие()&#10;выставитьОценку()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6E6;strokeColor=#D79B9B;" vertex="1" parent="1">
+          <mxGeometry x="220" y="270" width="160" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="courseClass" value="Курс&#10;название: string&#10;кафедра: Кафедра&#10;списокСтудентов: list&#10;расписание: Расписание&#10;добавитьСтудента()&#10;удалитьСтудента()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="270" width="160" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scheduleClass" value="Расписание&#10;дата: Date&#10;время: string&#10;аудитория: string&#10;создатьРасписание()&#10;изменитьРасписание()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="620" y="270" width="160" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="examClass" value="Экзамен&#10;курс: Курс&#10;дата: Date&#10;списокОценок: list&#10;назначитьЭкзамен()&#10;выставитьОценку()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="820" y="270" width="160" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inheritStudent" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="studentClass" target="userClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inheritTeacher" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="teacherClass" target="userClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="universityFacultyEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="universityClass" target="facultyClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="facultyDepartmentEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="facultyClass" target="departmentClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="courseTeacherEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="courseClass" target="teacherClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="courseStudentEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="courseClass" target="studentClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scheduleCourseEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="scheduleClass" target="courseClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="examEdge" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" parent="1" source="examClass" target="studentClass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="frontendBank" value="Frontend (Web/Mobile)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5A6BD;strokeColor=#B45F06;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendBank" value="Backend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#A4C2F4;strokeColor=#0B5394;" vertex="1" parent="1">
+          <mxGeometry x="220" y="420" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dbBank" value="База данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9CB9C;strokeColor=#B45F06;" vertex="1" parent="1">
+          <mxGeometry x="420" y="420" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="authBank" value="Система авторизации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B6D7A8;strokeColor=#38761D;" vertex="1" parent="1">
+          <mxGeometry x="620" y="420" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="paymentGatewayBank" value="Платежный шлюз" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD966;strokeColor=#B45F06;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="notificationBank" value="Система уведомлений" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#990000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="520" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="analyticsBank" value="Модуль аналитики" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C9DAF8;strokeColor=#0B5394;" vertex="1" parent="1">
+          <mxGeometry x="420" y="520" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="monitoringBank" value="Система мониторинга" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAD1DC;strokeColor=#912F56;" vertex="1" parent="1">
+          <mxGeometry x="620" y="520" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="frontendBackendEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="frontendBank" target="backendBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendDBEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="dbBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendAuthEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="authBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendPaymentEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="paymentGatewayBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendNotificationEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="notificationBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendAnalyticsEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="analyticsBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendMonitoringEdgeBank" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;html=1;" edge="1" parent="1" source="backendBank" target="monitoringBank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
